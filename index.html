@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宜蘭三天兩夜行程規劃</title>
+  <style>
+    :root {
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --ink: #17324d;
+      --sub: #5d7186;
+      --line: #d7e6f4;
+      --brand: #1f7a8c;
+      --brand-2: #bfdbf7;
+      --accent: #ffb703;
+      --good: #2a9d8f;
+      --shadow: 0 12px 30px rgba(31, 122, 140, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef8ff 0%, #f9fcff 100%);
+      color: var(--ink);
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(31,122,140,0.96), rgba(47,138,196,0.92));
+      color: white;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .summary .item {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 14px 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .summary strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .section {
+      padding: 26px 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(23, 50, 77, 0.05);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+    }
+
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #f4f9fd;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+    }
+
+    .routes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .route-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(19, 56, 88, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-head {
+      padding: 18px 18px 12px;
+      background: linear-gradient(180deg, #fbfeff, #f1f8fc);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .route-no {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--brand);
+      background: rgba(31,122,140,0.1);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .route-title {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef7f9;
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .route-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .meta,
+    .dimension-list,
+    .day-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .meta-item {
+      color: var(--sub);
+      line-height: 1.6;
+    }
+
+    .meta-item strong {
+      color: var(--ink);
+    }
+
+    .dimension {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fbfdff;
+    }
+
+    .dimension strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--good);
+    }
+
+    .day {
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .day h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .day p {
+      margin: 0;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--sub);
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      background: #fcfeff;
+    }
+
+    footer {
+      padding: 10px 0 42px;
+      color: var(--sub);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 720px) {
+      .hero-card { padding: 26px; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>宜蘭三天兩夜行程規劃</h1>
+        <p>
+          一次整理 10 條宜蘭三天兩夜路線，提供不同旅遊節奏與旅客類型選擇。
+          每條路線都涵蓋 <strong>吃、喝、玩、買</strong> 四大向度，方便你快速篩選最適合的行程。
+        </p>
+        <div class="summary">
+          <div class="item"><strong>10 條</strong>三天兩夜路線</div>
+          <div class="item"><strong>多族群</strong>親子、長者、情侶、好友、自駕</div>
+          <div class="item"><strong>四向度</strong>吃、喝、玩、買完整安排</div>
+          <div class="item"><strong>互動篩選</strong>依旅客類型與偏好快速選路線</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel">
+        <h2 class="section-title">行程選擇器</h2>
+        <p class="section-desc">先選擇旅客類型，再搭配偏好的旅遊風格，我會在下方顯示最適合的宜蘭路線。</p>
+        <div class="filters">
+          <div>
+            <label for="travelerType">適合旅客類型</label>
+            <select id="travelerType">
+              <option value="all">全部旅客</option>
+              <option value="family">全家出遊</option>
+              <option value="elder">有長者同行</option>
+              <option value="couple">情侶約會</option>
+              <option value="friends">好友出遊</option>
+              <option value="parentKid">親子旅遊</option>
+              <option value="selfDrive">自駕慢遊</option>
+              <option value="foodie">美食導向</option>
+            </select>
+          </div>
+          <div>
+            <label for="pace">旅遊節奏</label>
+            <select id="pace">
+              <option value="all">不限</option>
+              <option value="relaxed">放鬆慢遊</option>
+              <option value="balanced">均衡體驗</option>
+              <option value="active">景點豐富</option>
+            </select>
+          </div>
+          <div>
+            <label>主題偏好</label>
+            <div class="chip-row" id="themeChips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">推薦路線</h2>
+      <p class="section-desc">每張卡片都列出適合對象、三天安排，以及吃喝玩買的具體內容。</p>
+      <div id="routes" class="routes"></div>
+    </section>
+
+    <footer>
+      行程內容以宜蘭常見旅遊動線規劃，可依實際住宿地點、天氣與營業時間微調。
+    </footer>
+  </div>
+
+  <script>
+    const themes = [
+      { key: 'nature', label: '山海自然' },
+      { key: 'food', label: '美食市場' },
+      { key: 'hotspring', label: '溫泉放鬆' },
+      { key: 'culture', label: '文創知性' },
+      { key: 'familyFun', label: '親子互動' },
+      { key: 'shopping', label: '伴手禮採買' }
+    ];
+
+    const routes = [
+      {
+        id: 1,
+        title: '礁溪溫泉慢旅 × 羅東夜市療癒線',
+        travelerTypes: ['couple', 'elder', 'selfDrive'],
+        travelerLabel: '情侶約會、長者同行、自駕慢遊',
+        pace: 'relaxed',
+        themes: ['hotspring', 'food', 'shopping'],
+        area: '礁溪、羅東',
+        highlight: '溫泉、夜市、步調輕鬆',
+        eat: '礁溪甕窯雞、羅東夜市小吃、櫻桃鴨料理。',
+        drink: '礁溪咖啡館、溫泉飯店下午茶、手搖飲散步。',
+        play: '礁溪溫泉公園、林美石磐步道、羅東林業文化園區。',
+        shop: '羅東夜市伴手禮、宜蘭餅、溫泉街在地名產。',
+        days: [
+          { title: 'Day 1', text: '抵達礁溪後先泡足湯與入住溫泉旅宿，下午走訪林美石磐步道，晚上前往羅東夜市品嚐經典小吃。' },
+          { title: 'Day 2', text: '上午在礁溪咖啡館慢食早午餐，接著到羅東林業文化園區散步，午後安排湯屋或飯店設施放鬆。' },
+          { title: 'Day 3', text: '退房後沿溫泉街採買伴手禮，再到宜蘭市享用特色午餐後返程。' }
+        ]
+      },
+      {
+        id: 2,
+        title: '童玩節拍親子線 × 冬山河互動體驗',
+        travelerTypes: ['family', 'parentKid'],
+        travelerLabel: '全家出遊、親子旅遊',
+        pace: 'active',
+        themes: ['familyFun', 'nature', 'food'],
+        area: '五結、冬山',
+        highlight: '親水活動、兒童放電、寓教於樂',
+        eat: '傳統糕渣、鴨賞料理、親子友善餐廳。',
+        drink: '果汁冰沙、親子咖啡館、冬山小農茶飲。',
+        play: '冬山河親水公園、國立傳統藝術中心、鴨寮故事館。',
+        shop: '傳藝手作小物、童玩紀念品、鴨賞伴手禮。',
+        days: [
+          { title: 'Day 1', text: '先到冬山河親水公園放電玩水，晚餐安排親子友善餐廳，夜晚入住五結或羅東。' },
+          { title: 'Day 2', text: '整天在國立傳統藝術中心體驗童玩、手作與表演，再前往鴨寮故事館近距離接觸動物。' },
+          { title: 'Day 3', text: '早餐後到冬山河周邊騎單車，最後採買宜蘭特色零嘴與伴手禮返家。' }
+        ]
+      },
+      {
+        id: 3,
+        title: '太平山森呼吸 × 鳩之澤溫泉山林線',
+        travelerTypes: ['friends', 'selfDrive', 'couple'],
+        travelerLabel: '好友出遊、自駕慢遊、情侶約會',
+        pace: 'active',
+        themes: ['nature', 'hotspring'],
+        area: '大同、太平山',
+        highlight: '森林鐵道、雲海山景、溫泉煮蛋',
+        eat: '山產料理、清水地熱煮食、返程蘭陽平原合菜。',
+        drink: '山林咖啡、民宿手沖、暖薑茶。',
+        play: '太平山蹦蹦車、見晴懷古步道、鳩之澤溫泉。',
+        shop: '太平山紀念品、在地茶包、山區農產品。',
+        days: [
+          { title: 'Day 1', text: '早上直奔太平山，安排蹦蹦車與森林步道，傍晚入住山區或三星民宿。' },
+          { title: 'Day 2', text: '前往見晴懷古步道欣賞山林景色，下午到鳩之澤溫泉泡湯與煮溫泉蛋。' },
+          { title: 'Day 3', text: '下山後順遊清水地熱或三星蔥田，採買農產與伴手禮後返程。' }
+        ]
+      },
+      {
+        id: 4,
+        title: '蘇澳海味線 × 南方澳吃喝玩買',
+        travelerTypes: ['foodie', 'friends', 'family'],
+        travelerLabel: '美食導向、好友出遊、全家出遊',
+        pace: 'balanced',
+        themes: ['food', 'shopping', 'nature'],
+        area: '蘇澳、南方澳',
+        highlight: '海鮮漁港、海景、伴手禮採買',
+        eat: '南方澳海鮮、米粉羹、海產熱炒。',
+        drink: '港邊咖啡、海景飲品店、漁港冰品。',
+        play: '內埤海灘、南方澳觀景台、蘇澳冷泉。',
+        shop: '魚鬆、鯖魚罐頭、海味乾貨、漁港零食。',
+        days: [
+          { title: 'Day 1', text: '到蘇澳冷泉消暑後前往內埤海灘散步，晚上在南方澳品嚐現流海鮮。' },
+          { title: 'Day 2', text: '上午登觀景台俯瞰港灣，中午吃海產熱炒，下午逛漁港採買各種海味伴手禮。' },
+          { title: 'Day 3', text: '享用在地早餐後輕鬆返程，途中可補充宜蘭市區甜點與名產。' }
+        ]
+      },
+      {
+        id: 5,
+        title: '宜蘭市文青散策線 × 幾米與老城故事',
+        travelerTypes: ['couple', 'friends', 'foodie'],
+        travelerLabel: '情侶約會、好友出遊、美食導向',
+        pace: 'balanced',
+        themes: ['culture', 'food', 'shopping'],
+        area: '宜蘭市',
+        highlight: '文創街區、咖啡甜點、拍照散策',
+        eat: '蒜味肉羹、北門綠豆沙、老宅甜點、櫻桃鴨。',
+        drink: '精品咖啡、文青茶館、老宅下午茶。',
+        play: '幾米公園、宜蘭設治紀念館、宜蘭文學館、東門夜市。',
+        shop: '宜蘭餅、牛舌餅、文創選物、在地烘焙禮盒。',
+        days: [
+          { title: 'Day 1', text: '從幾米公園開始拍照散步，午後走訪設治紀念館與文學館，晚上逛東門夜市。' },
+          { title: 'Day 2', text: '安排老宅咖啡與甜點巡禮，中午吃在地名店，下午逛文創店與特色書店。' },
+          { title: 'Day 3', text: '早餐後集中採買宜蘭餅與牛舌餅，再享用一頓精緻午餐返程。' }
+        ]
+      },
+      {
+        id: 6,
+        title: '三星蔥田慢遊線 × 清水地熱手作體驗',
+        travelerTypes: ['family', 'elder', 'selfDrive'],
+        travelerLabel: '全家出遊、有長者同行、自駕慢遊',
+        pace: 'relaxed',
+        themes: ['nature', 'food', 'familyFun'],
+        area: '三星、大同',
+        highlight: '田園風景、蔥農體驗、地熱料理',
+        eat: '三星蔥餅、卜肉、清水地熱煮玉米與蛋。',
+        drink: '小農茶飲、田野咖啡、蜂蜜檸檬。',
+        play: '三星蔥文化館、安農溪落羽松、清水地熱。',
+        shop: '三星蔥伴手禮、農產禮盒、地熱區小吃。',
+        days: [
+          { title: 'Day 1', text: '先前往三星蔥文化館認識在地產業，中午吃蔥料理，下午入住田園民宿。' },
+          { title: 'Day 2', text: '到安農溪周邊散步與拍照，下午前往清水地熱親手煮食，適合全家共享。' },
+          { title: 'Day 3', text: '早晨享受民宿早餐，返程前採買蔥油餅、農產品與伴手禮。' }
+        ]
+      },
+      {
+        id: 7,
+        title: '冬山河與梅花湖單車線 × 青春活力路線',
+        travelerTypes: ['friends', 'couple', 'selfDrive'],
+        travelerLabel: '好友出遊、情侶約會、自駕慢遊',
+        pace: 'active',
+        themes: ['nature', 'familyFun', 'food'],
+        area: '冬山',
+        highlight: '單車、湖景、戶外活動',
+        eat: '冬山小吃、湖畔餐廳、夜市宵夜。',
+        drink: '湖景咖啡、氣泡飲、果園現打果汁。',
+        play: '梅花湖騎車、冬山河自行車道、斑比山丘。',
+        shop: '在地果乾、文創小店、湖畔選物。',
+        days: [
+          { title: 'Day 1', text: '從梅花湖環湖單車展開旅程，午後到湖邊咖啡館放鬆，晚間入住冬山。' },
+          { title: 'Day 2', text: '安排斑比山丘互動體驗與拍照，接著騎冬山河自行車道感受蘭陽平原景色。' },
+          { title: 'Day 3', text: '睡到自然醒後享用早午餐，再採買果乾與小農商品返程。' }
+        ]
+      },
+      {
+        id: 8,
+        title: '長者友善舒心線 × 礁溪、員山低強度旅行',
+        travelerTypes: ['elder', 'family'],
+        travelerLabel: '有長者同行、全家出遊',
+        pace: 'relaxed',
+        themes: ['hotspring', 'culture', 'shopping'],
+        area: '礁溪、員山、宜蘭市',
+        highlight: '車程短、步行少、舒適度高',
+        eat: '溫泉蔬食、合菜餐廳、軟嫩口感在地料理。',
+        drink: '景觀茶館、溫泉旅宿茶點、果醋飲。',
+        play: '礁溪溫泉、望龍埤、金車噶瑪蘭威士忌酒廠園區。',
+        shop: '金車伴手禮、宜蘭餅、溫泉街名產。',
+        days: [
+          { title: 'Day 1', text: '入住礁溪溫泉飯店，白天泡湯休憩，晚餐選擇舒適用餐環境的合菜餐廳。' },
+          { title: 'Day 2', text: '前往員山望龍埤輕鬆散步，下午到金車園區參觀與購物，行程步調從容。' },
+          { title: 'Day 3', text: '退房後到宜蘭市採買名產，再用完午餐後平穩返程。' }
+        ]
+      },
+      {
+        id: 9,
+        title: '雨天備案知性線 × 室內手作與美食行程',
+        travelerTypes: ['family', 'friends', 'parentKid', 'foodie'],
+        travelerLabel: '全家出遊、好友出遊、親子旅遊、美食導向',
+        pace: 'balanced',
+        themes: ['culture', 'food', 'shopping', 'familyFun'],
+        area: '宜蘭市、五結、礁溪',
+        highlight: '下雨也能玩、室內景點集中',
+        eat: '宜蘭麵食、特色鍋物、手作甜點。',
+        drink: '觀光工廠飲品吧、咖啡館、甜品店。',
+        play: '觀光工廠、傳藝手作、室內展館、湯屋泡湯。',
+        shop: '觀光工廠商品、文創手作品、在地零食。',
+        days: [
+          { title: 'Day 1', text: '先選擇觀光工廠或室內展館作為開場，下午入住飯店並安排手作活動。' },
+          { title: 'Day 2', text: '前往傳藝中心看表演、做手作，晚上回礁溪泡湯與享用飯店晚餐。' },
+          { title: 'Day 3', text: '用早餐後到宜蘭市區補吃名店與採購名產，即使雨天也能順暢完成行程。' }
+        ]
+      },
+      {
+        id: 10,
+        title: '海景咖啡情侶線 × 頭城外澳浪漫小旅行',
+        travelerTypes: ['couple', 'friends', 'foodie'],
+        travelerLabel: '情侶約會、好友出遊、美食導向',
+        pace: 'balanced',
+        themes: ['nature', 'food', 'culture', 'shopping'],
+        area: '頭城、外澳、礁溪',
+        highlight: '海景咖啡、文青拍照、浪漫約會',
+        eat: '頭城海鮮、文青早午餐、礁溪晚餐。',
+        drink: '外澳海景咖啡、甜點店、精釀飲品。',
+        play: '外澳沙灘、蘭陽博物館、頭城老街、礁溪湯屋。',
+        shop: '頭城老街名產、海邊選物、博物館文創商品。',
+        days: [
+          { title: 'Day 1', text: '前往蘭陽博物館認識宜蘭地景文化，傍晚到外澳海景咖啡館欣賞夕陽。' },
+          { title: 'Day 2', text: '上午走訪頭城老街與在地小店，中午吃海鮮，下午安排沙灘散步與拍照。' },
+          { title: 'Day 3', text: '最後回到礁溪享受湯屋與午餐，再買名產作為旅程收尾。' }
+        ]
+      }
+    ];
+
+    const themeChips = document.getElementById('themeChips');
+    const routesContainer = document.getElementById('routes');
+    const travelerTypeSelect = document.getElementById('travelerType');
+    const paceSelect = document.getElementById('pace');
+
+    let activeTheme = 'all';
+
+    function renderThemeChips() {
+      const allThemes = [{ key: 'all', label: '全部主題' }, ...themes];
+      themeChips.innerHTML = allThemes.map(theme => `
+        <button class="chip ${theme.key === activeTheme ? 'active' : ''}" data-theme="${theme.key}">${theme.label}</button>
+      `).join('');
+
+      [...themeChips.querySelectorAll('.chip')].forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeTheme = chip.dataset.theme;
+          renderThemeChips();
+          renderRoutes();
+        });
+      });
+    }
+
+    function routeCard(route) {
+      return `
+        <article class="route-card">
+          <div class="route-head">
+            <span class="route-no">路線 ${route.id}</span>
+            <h3 class="route-title">${route.title}</h3>
+            <div class="tags">
+              <span class="tag">${route.area}</span>
+              <span class="tag">${route.highlight}</span>
+              <span class="tag">${route.pace === 'relaxed' ? '放鬆慢遊' : route.pace === 'balanced' ? '均衡體驗' : '景點豐富'}</span>
+            </div>
+          </div>
+          <div class="route-body">
+            <div class="meta">
+              <div class="meta-item"><strong>適合旅客：</strong>${route.travelerLabel}</div>
+            </div>
+            <div class="dimension-list">
+              <div class="dimension"><strong>吃</strong>${route.eat}</div>
+              <div class="dimension"><strong>喝</strong>${route.drink}</div>
+              <div class="dimension"><strong>玩</strong>${route.play}</div>
+              <div class="dimension"><strong>買</strong>${route.shop}</div>
+            </div>
+            <div class="day-list">
+              ${route.days.map(day => `
+                <div class="day">
+                  <h4>${day.title}</h4>
+                  <p>${day.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRoutes() {
+      const traveler = travelerTypeSelect.value;
+      const pace = paceSelect.value;
+
+      const filtered = routes.filter(route => {
+        const travelerMatch = traveler === 'all' || route.travelerTypes.includes(traveler);
+        const paceMatch = pace === 'all' || route.pace === pace;
+        const themeMatch = activeTheme === 'all' || route.themes.includes(activeTheme);
+        return travelerMatch && paceMatch && themeMatch;
+      });
+
+      if (!filtered.length) {
+        routesContainer.innerHTML = '<div class="empty">目前沒有完全符合的路線，請調整旅客類型、節奏或主題偏好。</div>';
+        return;
+      }
+
+      routesContainer.innerHTML = filtered.map(routeCard).join('');
+    }
+
+    travelerTypeSelect.addEventListener('change', renderRoutes);
+    paceSelect.addEventListener('change', renderRoutes);
+
+    renderThemeChips();
+    renderRoutes();
+  </script>
+</body>
+</html>
